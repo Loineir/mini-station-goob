@@ -77,6 +77,11 @@
     - state: base
     - state: machinegun
       map: ["barrel"]
+    - sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: muzzle_bullet
+      map: ["muzzle"]
+      shader: unshaded
+      visible: false
   - type: Gun
     fireRate: 8
     projectileSpeed: 160
@@ -109,9 +114,14 @@
   components:
   - type: Sprite
     layers:
-    - state: base
+    - state: base-aligned
     - state: laser
       map: ["barrel"]
+    - sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+      state: heavylaser_flash
+      map: ["muzzle"]
+      shader: unshaded
+      visible: false
   - type: Gun
     fireRate: 6
     projectileSpeed: 150
@@ -155,6 +165,11 @@
     - state: base
     - state: ion
       map: ["barrel"]
+    - sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+      state: omnilaser_flash
+      map: ["muzzle"]
+      shader: unshaded
+      visible: false
   - type: Fixtures
     fixtures:
       fix1:
@@ -211,6 +226,11 @@
     - state: base
     - state: grenade
       map: ["barrel"]
+    - sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: muzzle_bullet
+      map: ["muzzle"]
+      shader: unshaded
+      visible: false
   - type: ContainerContainer
     containers:
       machine_board: !type:Container
@@ -259,6 +279,11 @@
     - state: base
     - state: autocannon
       map: ["barrel"]
+    - sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: muzzle_bullet
+      map: ["muzzle"]
+      shader: unshaded
+      visible: false
   - type: Gun
     fireRate: 3
     projectileSpeed: 140
@@ -297,6 +322,11 @@
     - state: base
     - state: railgun
       map: ["barrel"]
+    - sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+      state: omnilaser_flash
+      map: ["muzzle"]
+      shader: unshaded
+      visible: false
   - type: Gun
     fireRate: 0.2
     projectileSpeed: 160
@@ -335,9 +365,14 @@
   components:
   - type: Sprite
     layers:
-    - state: base
+    - state: base-aligned
     - state: plasma
       map: ["barrel"]
+    - sprite: _Omu/Objects/Weapons/Guns/Projectiles/dislippler_laser.rsi
+      state: dislipplerlaser_flash
+      map: ["muzzle"]
+      shader: unshaded
+      visible: false
   - type: Gun
     fireRate: 0.8
     projectileSpeed: 95
@@ -375,9 +410,14 @@
   components:
   - type: Sprite
     layers:
-    - state: base
+    - state: base-aligned
     - state: rocket
       map: ["barrel"]
+    - sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: muzzle_bullet
+      map: ["muzzle"]
+      shader: unshaded
+      visible: false
   - type: Gun
     fireRate: 0.5
     projectileSpeed: 85
@@ -409,7 +449,7 @@
 # TimedDespawn lifetime is speed * seconds, chosen so each round covers at least 200 m
 # (the ShuttleTurret range).
 
-# 160 m/s * 1.5 s = 240 m. Piercing 16 + Structural 70: 18 wall damage per shot.
+# 160 m/s * 1.5 s = 240 m. Piercing 16 + Structural 55: 14.25 wall damage per shot.
 - type: entity
   id: BulletShuttleMachineGun
   parent: BaseBullet
@@ -482,7 +522,7 @@
     shape: Triangle
     requireNoGrid: true
 
-# 110 m/s * 2.1 s = 231 m. Shock 50 + Structural 120 + Ion 30: 87.5 wall damage plus EMP pulse.
+# 110 m/s * 2.1 s = 231 m. Shock 50 + Structural 120 + Ion 40: 87.5 wall damage plus EMP pulse.
 # StructuralInorganic hulls ignore Ion.
 - type: entity
   id: BulletShuttleIon
@@ -523,7 +563,7 @@
     energyConsumption: 1000000
     disableDuration: 6
 
-# 140 m/s * 1.9 s = 266 m. Piercing 40 + Blunt 25 + Structural 100: 45 wall damage per round.
+# 140 m/s * 1.9 s = 266 m. Piercing 40 + Blunt 25 + Structural 135: 53.75 wall damage per round.
 - type: entity
   id: BulletShuttleAutocannon
   parent: BaseBullet
@@ -555,8 +595,8 @@
     shape: Triangle
     requireNoGrid: true
 
-# 160 m/s * 1.5 s = 240 m. Armor-piercing slug: Structural 160 + Piercing 90 + Blunt 70
-# with 50% armor penetration (183 direct wall damage), then a HardBomb blast (~672 bypassing resistances).
+# 160 m/s * 1.5 s = 240 m. Armor-piercing slug: Structural 240 + Piercing 90 + Blunt 70
+# with 50% armor penetration (~224 direct wall damage), then a HardBomb blast (~672 bypassing resistances).
 - type: entity
   id: BulletShuttleRailgun
   parent: BaseBulletTrigger
@@ -660,6 +700,7 @@
     muzzleFlash: null
   - type: ShipWeaponProjectile
   - type: HomingProjectile
+    homingTime: 0
   - type: TimedDespawn
     lifetime: 2.7
   - type: PointLight
